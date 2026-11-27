@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Summit Bank | Money Transfer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/transfers.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="side-brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <strong>SUMMIT</strong>
+                <small>BANK</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <a href="/dashboard" class="menu-item">
+            ▦ &nbsp; Dashboard
+        </a>
+
+        <a href="/accounts" class="menu-item">
+            ▤ &nbsp; My Accounts
+        </a>
+
+        <a href="/transfers" class="menu-item active">
+            ⇄ &nbsp; Transfers
+        </a>
+
+        <a href="/transactions" class="menu-item">
+            ◷ &nbsp; Transactions
+        </a>
+
+        <a href="cards" class="menu-item">
+            ▣ &nbsp; Cards
+        </a>
+
+        <a href="loans" class="menu-item">
+            ⌂ &nbsp; Loans
+        </a>
+
+        <p class="menu-label">PREFERENCES</p>
+
+        <a href="#" class="menu-item">
+            ⚙ &nbsp; Settings
+        </a>
+
+        <a href="#" class="menu-item">
+            ? &nbsp; Help & Support
+        </a>
+
+        <div class="sidebar-bottom">
+
+            <div class="premium-box">
+                <strong>Summit Premium</strong>
+                <p>Bank smarter. Live better.</p>
+            </div>
+
+            <a href="/logout" class="menu-item logout">
+                ↪ &nbsp; Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- HEADER -->
+        <header class="dash-header">
+
+            <div>
+                <h2>Money Transfer</h2>
+                <p>Send money securely with Summit Bank.</p>
+            </div>
+
+            <div class="header-right">
+
+                <button class="notification">♧</button>
+
+                <div class="profile-avatar">A</div>
+
+                <div>
+                    <strong>{{ username }}</strong>
+                    <small>Premium Customer</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- BANNER -->
+        <section class="transfer-banner">
+
+            <div>
+                <span>FAST · SIMPLE · SECURE</span>
+
+                <h1>Send money with confidence.</h1>
+
+                <p>
+                    Transfer funds using your preferred payment method.
+                </p>
+            </div>
+
+            <div class="transfer-banner-icon">⇄</div>
+
+        </section>
+
+
+        <!-- TRANSFER CONTENT -->
+        <div class="transfer-layout">
+
+            <!-- TRANSFER FORM -->
+            <section class="content-card transfer-form-card">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h3>Transfer Details</h3>
+
+                        <p>
+                            Enter the beneficiary and payment information.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- ERROR MESSAGES -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+
+                    {% for category, message in messages %}
+
+                        <div class="transfer-alert">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endwith %}
+
+
+                <form method="POST" action="{{ url_for('transfers') }}">
+
+                    <!-- SOURCE ACCOUNT -->
+                    <label>From Account</label>
+
+                    <select name="source_account" required>
+
+                        {% for account in accounts %}
+
+                            <option value="{{ loop.index0 }}">
+
+                                {{ account.name }} -
+                                {{ account.number }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+
+                    <!-- BENEFICIARY -->
+                    <div class="form-section-title">
+                        Beneficiary Information
+                    </div>
+
+                    <label>Beneficiary Full Name</label>
+
+                    <input
+                        type="text"
+                        name="beneficiary"
+                        placeholder="Enter beneficiary name"
+                        maxlength="100"
+                        required
+                    >
+
+
+                    <label>Beneficiary Account Number</label>
+
+                    <input
+                        type="text"
+                        name="account_number"
+                        placeholder="Enter account number"
+                        inputmode="numeric"
+                        pattern="[0-9]{9,18}"
+                        maxlength="18"
+                        required
+                    >
+
+
+                    <label>Confirm Account Number</label>
+
+                    <input
+                        type="text"
+                        name="confirm_account"
+                        placeholder="Re-enter account number"
+                        inputmode="numeric"
+                        pattern="[0-9]{9,18}"
+                        maxlength="18"
+                        required
+                    >
+
+
+                    <label>IFSC Code</label>
+
+                    <input
+                        type="text"
+                        name="ifsc"
+                        placeholder="Example: SBIN0001234"
+                        pattern="[A-Za-z]{4}0[A-Za-z0-9]{6}"
+                        maxlength="11"
+                        required
+                    >
+
+
+                    <!-- PAYMENT DETAILS -->
+                    <div class="form-section-title">
+                        Payment Information
+                    </div>
+
+
+                    <label>Transfer Method</label>
+
+                    <select name="transfer_type" required>
+
+                        <option value="">
+                            Select transfer method
+                        </option>
+
+                        <option value="IMPS">
+                            IMPS - Instant Transfer
+                        </option>
+
+                        <option value="NEFT">
+                            NEFT - Electronic Transfer
+                        </option>
+
+                        <option value="RTGS">
+                            RTGS - High Value Transfer
+                        </option>
+
+                    </select>
+
+
+                    <label>Transfer Amount (₹)</label>
+
+                    <input
+                        type="number"
+                        name="amount"
+                        placeholder="Enter amount"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+
+                    <label>Payment Remarks</label>
+
+                    <input
+                        type="text"
+                        name="remarks"
+                        placeholder="Example: Personal payment"
+                        maxlength="100"
+                    >
+
+
+                    <!-- WARNING -->
+                    <div class="demo-warning">
+
+                        <strong>Demo Transaction Only</strong>
+
+                        <p>
+                            This is a sample banking application.
+                            No real money will be transferred or deducted.
+                        </p>
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+                    <button type="submit" class="transfer-submit">
+
+                        Review & Submit Transfer →
+
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- RIGHT SIDE -->
+            <aside class="transfer-side">
+
+
+                <!-- METHODS -->
+                <div class="content-card">
+
+                    <h3>Transfer Methods</h3>
+
+
+                    <div class="method-item">
+
+                        <div class="method-icon blue">⚡</div>
+
+                        <div>
+                            <strong>IMPS</strong>
+                            <p>Instant payment simulation</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="method-item">
+
+                        <div class="method-icon purple">⇄</div>
+
+                        <div>
+                            <strong>NEFT</strong>
+                            <p>Electronic transfer simulation</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="method-item">
+
+                        <div class="method-icon green">₹</div>
+
+                        <div>
+                            <strong>RTGS</strong>
+                            <p>High-value transfer simulation</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SECURITY -->
+                <div class="security-card">
+
+                    <div>🔒</div>
+
+                    <strong>Security Matters</strong>
+
+                    <p>
+                        Always verify the beneficiary account number
+                        and IFSC before making a payment.
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            © 2026 Summit Bank. Sample banking application.
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ACCOUNT NUMBER VALIDATION -->
+<script>
+
+document.querySelector("form").addEventListener("submit", function(event) {
+
+    const account = document.querySelector(
+        '[name="account_number"]'
+    ).value;
+
+    const confirmAccount = document.querySelector(
+        '[name="confirm_account"]'
+    ).value;
+
+    if (account !== confirmAccount) {
+
+        event.preventDefault();
+
+        alert("Account numbers do not match!");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

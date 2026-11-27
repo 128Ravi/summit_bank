@@ -1,0 +1,289 @@
+
+/* TRANSACTION BANNER */
+
+.transaction-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 32px;
+    border-radius: 17px;
+    color: white;
+    background: linear-gradient(110deg, #2448c7, #6750df, #9955dc);
+    margin-bottom: 23px;
+}
+
+.transaction-banner span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    opacity: .8;
+}
+
+.transaction-banner h1 {
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.transaction-banner p {
+    font-size: 12px;
+    opacity: .85;
+}
+
+.transaction-banner-icon {
+    font-size: 60px;
+}
+
+
+/* SUMMARY */
+
+.transaction-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-bottom: 22px;
+}
+
+.summary-card {
+    background: white;
+    border: 1px solid #ebeff7;
+    padding: 22px;
+    border-radius: 14px;
+}
+
+.summary-card span {
+    font-size: 12px;
+    color: #7b879e;
+}
+
+.summary-card h2 {
+    font-size: 25px;
+    margin: 14px 0 7px;
+    color: #26375d;
+}
+
+.summary-card small {
+    font-size: 10px;
+    color: #929db1;
+}
+
+.credit-summary h2 {
+    color: #16a36a;
+}
+
+.debit-summary h2 {
+    color: #df6868;
+}
+
+
+/* HISTORY CARD */
+
+.transaction-history-card {
+    padding: 25px;
+}
+
+.download-button {
+    text-decoration: none;
+    background: #edf0ff;
+    color: #5265d7;
+    border-radius: 9px;
+    padding: 11px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.download-button:hover {
+    background: #dfe5ff;
+}
+
+
+/* FILTER FORM */
+
+.filter-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 23px;
+    flex-wrap: wrap;
+}
+
+.filter-form input {
+    flex: 1;
+    min-width: 190px;
+    height: 43px;
+    border: 1px solid #e2e8f3;
+    border-radius: 8px;
+    padding: 0 12px;
+    outline: none;
+    font-size: 11px;
+}
+
+.filter-form select {
+    height: 43px;
+    border: 1px solid #e2e8f3;
+    border-radius: 8px;
+    padding: 0 10px;
+    background: white;
+    color: #53617c;
+    font-size: 11px;
+}
+
+.filter-form button {
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(100deg, #3159dc, #7853df);
+    color: white;
+    padding: 0 17px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.reset-filter {
+    display: flex;
+    align-items: center;
+    color: #5367d9;
+    text-decoration: none;
+    font-size: 11px;
+    padding: 0 8px;
+}
+
+
+/* TRANSACTION TABLE */
+
+.transaction-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.transaction-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.transaction-table th {
+    background: #f7f8fc;
+    color: #929db1;
+    padding: 15px 12px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-align: left;
+}
+
+.transaction-table td {
+    padding: 18px 12px;
+    border-bottom: 1px solid #edf0f6;
+    font-size: 10px;
+    color: #71809a;
+}
+
+.transaction-description {
+    color: #293a60 !important;
+    font-weight: 700;
+}
+
+
+/* CREDIT AND DEBIT */
+
+.type-credit {
+    color: #16a36a;
+    background: #e6f8ef;
+    padding: 6px 9px;
+    border-radius: 20px;
+}
+
+.type-debit {
+    color: #df6868;
+    background: #fff0f0;
+    padding: 6px 9px;
+    border-radius: 20px;
+}
+
+.amount-credit {
+    color: #16a36a;
+    white-space: nowrap;
+}
+
+.amount-debit {
+    color: #df6868;
+    white-space: nowrap;
+}
+
+
+/* STATUS */
+
+.status-badge {
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.completed {
+    background: #e6f8ef;
+    color: #159b6b;
+}
+
+.pending {
+    background: #fff5df;
+    color: #c58a25;
+}
+
+.failed {
+    background: #fff0f0;
+    color: #d34f4f;
+}
+
+
+/* EMPTY STATE */
+
+.empty-state {
+    text-align: center !important;
+    padding: 35px !important;
+    color: #929db1 !important;
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+
+    .transaction-summary {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .transaction-history-card {
+        padding: 17px;
+    }
+
+}
+
+@media(max-width: 550px) {
+
+    .transaction-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .transaction-banner h1 {
+        font-size: 21px;
+    }
+
+    .transaction-banner-icon {
+        font-size: 35px;
+    }
+
+    .section-heading {
+        flex-wrap: wrap;
+    }
+
+    .filter-form {
+        flex-direction: column;
+    }
+
+    .filter-form input,
+    .filter-form select,
+    .filter-form button {
+        width: 100%;
+        min-height: 43px;
+    }
+
+}

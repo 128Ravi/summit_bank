@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summit Bank | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="side-brand">
+            <div class="brand-icon">S</div>
+            <div><strong>SUMMIT</strong><small>BANK</small></div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <a href="/dashboard" class="menu-item active">▦ &nbsp; Dashboard</a>
+        <a href="/accounts" class="menu-item">▤ &nbsp; My Accounts</a>
+        <a href="/transfers" class="menu-item">⇄ &nbsp; Transfers</a>
+        <a href="/transactions" class="menu-item">◷ &nbsp; Transactions</a>
+        <a href="/cards" class="menu-item">▣ &nbsp; Cards</a>
+        <a href="/loans" class="menu-item">⌂ &nbsp; Loans</a>
+
+        <p class="menu-label">PREFERENCES</p>
+
+        <a href="#" class="menu-item">⚙ &nbsp; Settings</a>
+        <a href="#" class="menu-item">? &nbsp; Help & Support</a>
+
+        <div class="sidebar-bottom">
+            <div class="premium-box">
+                <strong>Summit Premium</strong>
+                <p>Bank smarter. Live better.</p>
+            </div>
+            <a href="/logout" class="menu-item logout">↪ &nbsp; Logout</a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dash-header">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome back, {{ username }}! Here's your financial overview.</p>
+            </div>
+            <div class="header-right">
+                <button class="notification">♧</button>
+                <div class="profile-avatar">A</div>
+                <div>
+                    <strong>{{ username }}</strong>
+                    <small>Premium Customer</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="balance-banner">
+            <div>
+                <span class="light-label">TOTAL AVAILABLE BALANCE</span>
+                <h1>₹ 8,75,450.00</h1>
+                <p>↑ Your finances are looking good!</p>
+            </div>
+            <div class="banner-decoration">✦</div>
+            <div class="balance-actions">
+                <button>＋ Add Money</button>
+                <button>⇄ Transfer</button>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Savings Account</span>
+                    <span class="stat-icon blue">▤</span>
+                </div>
+                <h2>₹ 6,25,450</h2>
+                <p>•••• •••• 4521</p>
+                <small class="positive">● Active Account</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Current Account</span>
+                    <span class="stat-icon purple">▣</span>
+                </div>
+                <h2>₹ 2,50,000</h2>
+                <p>•••• •••• 8912</p>
+                <small class="positive">● Active Account</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Monthly Income</span>
+                    <span class="stat-icon green">↗</span>
+                </div>
+                <h2>₹ 85,000</h2>
+                <p>This month</p>
+                <small class="positive">↑ 12.5% vs last month</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Monthly Expenses</span>
+                    <span class="stat-icon orange">↘</span>
+                </div>
+                <h2>₹ 32,500</h2>
+                <p>This month</p>
+                <small class="negative">↓ 4.2% vs last month</small>
+            </div>
+
+        </section>
+
+        <section class="content-grid">
+
+            <div class="content-card">
+                <div class="section-heading">
+                    <div>
+                        <h3>Financial Overview</h3>
+                        <p>Your income and expenses</p>
+                    </div>
+                    <span class="period">Last 6 months</span>
+                </div>
+                <canvas id="financeChart"></canvas>
+            </div>
+
+            <div class="content-card">
+                <div class="section-heading">
+                    <div>
+                        <h3>Quick Actions</h3>
+                        <p>Manage your money</p>
+                    </div>
+                </div>
+
+                <div class="quick-grid">
+                    <button><span>⇄</span>Transfer Money</button>
+                    <button><span>＋</span>Add Beneficiary</button>
+                    <button><span>▣</span>Pay Bills</button>
+                    <button><span>▤</span>Statements</button>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="content-card transactions-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Recent Transactions</h3>
+                    <p>Track your latest banking activity</p>
+                </div>
+                <a href="#">View All →</a>
+            </div>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>DESCRIPTION</th>
+                            <th>DATE</th>
+                            <th>TYPE</th>
+                            <th>AMOUNT</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Amazon Shopping</td>
+                            <td>27 Nov 2026</td>
+                            <td>Debit</td>
+                            <td class="debit">- ₹ 2,450</td>
+                            <td><span class="status success">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>Salary Credit</td>
+                            <td>25 Nov 2026</td>
+                            <td>Credit</td>
+                            <td class="credit">+ ₹ 85,000</td>
+                            <td><span class="status success">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>Electricity Bill</td>
+                            <td>22 Nov 2026</td>
+                            <td>Debit</td>
+                            <td class="debit">- ₹ 1,850</td>
+                            <td><span class="status success">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>UPI Transfer</td>
+                            <td>20 Nov 2026</td>
+                            <td>Debit</td>
+                            <td class="debit">- ₹ 5,000</td>
+                            <td><span class="status success">Completed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            © 2026 Summit Bank. Sample banking application.
+        </footer>
+
+    </main>
+</div>
+
+<script>
+const ctx = document.getElementById('financeChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+        datasets: [
+            {
+                label: 'Income',
+                data: [65000, 72000, 68000, 80000, 76000, 85000],
+                backgroundColor: '#5369e8',
+                borderRadius: 6
+            },
+            {
+                label: 'Expenses',
+                data: [25000, 30000, 28000, 35000, 29000, 32500],
+                backgroundColor: '#a78bfa',
+                borderRadius: 6
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { position: 'bottom' }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                grid: { color: '#edf0f7' }
+            },
+            x: {
+                grid: { display: false }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

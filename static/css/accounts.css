@@ -1,0 +1,258 @@
+
+/* Total account balance */
+
+.account-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 32px;
+    color: white;
+    border-radius: 18px;
+    background: linear-gradient(110deg, #2448c7, #6750df, #9955dc);
+    box-shadow: 0 12px 30px #5d60d52a;
+}
+
+.account-total span {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    opacity: .8;
+}
+
+.account-total h1 {
+    font-size: 35px;
+    margin: 12px 0 7px;
+}
+
+.account-total p {
+    font-size: 12px;
+    opacity: .8;
+}
+
+.total-icon {
+    font-size: 55px;
+    opacity: .7;
+}
+
+/* Account cards */
+
+.account-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin: 25px 0;
+}
+
+.bank-account-card {
+    position: relative;
+    overflow: hidden;
+    padding: 25px;
+    border-radius: 18px;
+    color: white;
+    min-height: 205px;
+    box-shadow: 0 10px 25px #00000012;
+}
+
+.bank-account-card.blue {
+    background: linear-gradient(125deg, #2451c9, #5273eb);
+}
+
+.bank-account-card.purple {
+    background: linear-gradient(125deg, #6741c8, #a15ae4);
+}
+
+.bank-account-card::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: -45px;
+    top: -85px;
+    border: 1px solid #ffffff35;
+    border-radius: 50%;
+    box-shadow: 0 0 0 20px #ffffff08;
+}
+
+.account-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.account-chip {
+    font-size: 25px;
+}
+
+.account-card-type {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 24px;
+    opacity: .8;
+}
+
+.account-card-balance {
+    font-size: 27px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.account-card-number {
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-top: 10px;
+}
+
+.account-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    margin-top: 22px;
+    font-weight: 600;
+}
+
+/* Account details */
+
+.account-details-section {
+    margin-bottom: 22px;
+}
+
+.account-information {
+    border: 1px solid #edf0f7;
+    border-radius: 13px;
+    padding: 20px;
+    margin-bottom: 17px;
+}
+
+.account-information:last-child {
+    margin-bottom: 0;
+}
+
+.account-info-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #edf0f7;
+}
+
+.info-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+}
+
+.info-icon.blue {
+    background: #e9efff;
+    color: #4663df;
+}
+
+.info-icon.purple {
+    background: #f0eaff;
+    color: #8855d9;
+}
+
+.account-info-heading strong {
+    font-size: 13px;
+}
+
+.account-info-heading p {
+    color: #929db1;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.account-info-heading .status {
+    margin-left: auto;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+    padding-top: 20px;
+}
+
+.details-grid div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.details-grid small {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #929db1;
+    font-weight: 700;
+}
+
+.details-grid strong {
+    font-size: 12px;
+    color: #304064;
+}
+
+/* Account services */
+
+.account-services {
+    margin-bottom: 20px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.service-grid button {
+    border: 1px solid #e9edfa;
+    background: #f7f8ff;
+    padding: 19px 12px;
+    border-radius: 11px;
+    color: #4559b5;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.service-grid button:hover {
+    background: #edf0ff;
+    border-color: #cbd4ff;
+}
+
+.service-grid span {
+    display: block;
+    font-size: 23px;
+    margin-bottom: 9px;
+}
+
+@media(max-width: 900px) {
+    .details-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .account-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .account-total h1 {
+        font-size: 26px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .account-info-heading {
+        flex-wrap: wrap;
+    }
+}

@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cards Management | Summit Bank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cards.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="logo">SUMMIT<span>BANK</span></div>
+
+        <div class="menu-title">MAIN MENU</div>
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('accounts') }}">My Accounts</a>
+            <a href="{{ url_for('transfers') }}">Money Transfer</a>
+            <a href="{{ url_for('transactions') }}">Transactions</a>
+            <a href="{{ url_for('cards') }}" class="active">Cards Management</a>
+            <a href="{{ url_for('loans') }}">Loans</a>
+        </nav>
+
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Cards Management</h1>
+                <p>Manage your debit and credit cards securely.</p>
+            </div>
+            <div class="profile">
+                <div class="avatar">RS</div>
+                <div>
+                    <strong>Ravi Subramani</strong>
+                    <small>Premium Customer</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome-banner">
+            <div>
+                <h2>Your Cards, Your Control</h2>
+                <p>Manage card settings, monitor limits and control card access.</p>
+            </div>
+            <div class="banner-icon">💳</div>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <h2>My Debit Card</h2>
+                <p>Your everyday banking card</p>
+            </div>
+            <span class="status active-status">{{ debit_card.status }}</span>
+        </section>
+
+        <section class="cards-grid">
+
+            <div class="bank-card debit-card">
+                <div class="card-top">
+                    <strong>SUMMIT BANK</strong>
+                    <span>DEBIT</span>
+                </div>
+
+                <div class="chip">▦</div>
+
+                <div class="card-number">
+                    {{ debit_card.number }}
+                </div>
+
+                <div class="card-bottom">
+                    <div>
+                        <small>CARD HOLDER</small>
+                        <strong>{{ debit_card.holder }}</strong>
+                    </div>
+                    <div>
+                        <small>VALID THRU</small>
+                        <strong>{{ debit_card.expiry }}</strong>
+                    </div>
+                    <div class="visa">VISA</div>
+                </div>
+            </div>
+
+            <div class="card-info">
+                <h3>Debit Card Details</h3>
+                <div class="detail-row">
+                    <span>Card Type</span>
+                    <strong>Visa Platinum</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Linked Account</span>
+                    <strong>XXXX XXXX 4521</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Daily ATM Limit</span>
+                    <strong>₹25,000</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Daily Purchase Limit</span>
+                    <strong>₹1,00,000</strong>
+                </div>
+
+                <form method="POST" action="{{ url_for('toggle_card', card_type='debit') }}">
+                    <button class="freeze-btn" type="submit">
+                        {{ 'Unfreeze Card' if debit_card.status == 'Frozen' else 'Freeze Card' }}
+                    </button>
+                </form>
+            </div>
+
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <h2>My Credit Card</h2>
+                <p>Manage your credit and spending</p>
+            </div>
+            <span class="status active-status">{{ credit_card.status }}</span>
+        </section>
+
+        <section class="cards-grid">
+
+            <div class="bank-card credit-card">
+                <div class="card-top">
+                    <strong>SUMMIT BANK</strong>
+                    <span>CREDIT</span>
+                </div>
+
+                <div class="chip">▦</div>
+
+                <div class="card-number">
+                    {{ credit_card.number }}
+                </div>
+
+                <div class="card-bottom">
+                    <div>
+                        <small>CARD HOLDER</small>
+                        <strong>{{ credit_card.holder }}</strong>
+                    </div>
+                    <div>
+                        <small>VALID THRU</small>
+                        <strong>{{ credit_card.expiry }}</strong>
+                    </div>
+                    <div class="mastercard">●●</div>
+                </div>
+            </div>
+
+            <div class="card-info">
+                <h3>Credit Card Details</h3>
+                <div class="detail-row">
+                    <span>Total Credit Limit</span>
+                    <strong>₹2,00,000</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Available Limit</span>
+                    <strong>₹1,45,000</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Outstanding Amount</span>
+                    <strong>₹55,000</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Payment Due Date</span>
+                    <strong>10 December 2026</strong>
+                </div>
+
+                <form method="POST" action="{{ url_for('toggle_card', card_type='credit') }}">
+                    <button class="freeze-btn" type="submit">
+                        {{ 'Unfreeze Card' if credit_card.status == 'Frozen' else 'Freeze Card' }}
+                    </button>
+                </form>
+            </div>
+
+        </section>
+
+        <section class="limit-panel">
+            <h2>Card Security</h2>
+            <p>Freezing a card simulates temporarily disabling it in this demo application.</p>
+            <div class="security-note">
+                🔒 Never share your card number, PIN, CVV or OTP with anyone.
+            </div>
+        </section>
+
+        <footer>
+            © 2026 Summit Bank. Demo banking application.
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

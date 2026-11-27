@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Summit Bank | Transfer Confirmation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/transfers.css') }}">
+
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <div class="side-brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <strong>SUMMIT</strong>
+                <small>BANK</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <a href="/dashboard" class="menu-item">▦ &nbsp; Dashboard</a>
+
+        <a href="/accounts" class="menu-item">▤ &nbsp; My Accounts</a>
+
+        <a href="/transfers" class="menu-item active">⇄ &nbsp; Transfers</a>
+
+        <a href="/logout" class="menu-item logout">↪ &nbsp; Logout</a>
+
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <header class="dash-header">
+
+            <div>
+                <h2>Transfer Confirmation</h2>
+                <p>Your simulated payment details.</p>
+            </div>
+
+            <div class="header-right">
+                <div class="profile-avatar">A</div>
+                <div>
+                    <strong>{{ username }}</strong>
+                    <small>Premium Customer</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <section class="content-card success-card">
+
+            <div class="success-icon">✓</div>
+
+            <h2>Demo Transfer Successful!</h2>
+
+            <p class="success-description">
+                Your simulated transaction has been processed.
+            </p>
+
+
+            <div class="receipt">
+
+                <div class="receipt-row">
+                    <span>Beneficiary</span>
+                    <strong>{{ transfer.beneficiary }}</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Account Number</span>
+                    <strong>{{ transfer.account_number }}</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>IFSC Code</span>
+                    <strong>{{ transfer.ifsc }}</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Source Account</span>
+                    <strong>{{ transfer.source }}</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Transfer Method</span>
+                    <strong>{{ transfer.transfer_type }}</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Payment Remarks</span>
+                    <strong>{{ transfer.remarks }}</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Reference Number</span>
+                    <strong>{{ transfer.reference }}</strong>
+                </div>
+
+                <div class="receipt-amount">
+
+                    <span>Transfer Amount</span>
+
+                    <h1>
+                        ₹ {{ "{:,.2f}".format(transfer.amount) }}
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <div class="demo-warning">
+
+                <strong>Important: Demo Simulation Only</strong>
+
+                <p>
+                    No real bank transfer occurred.
+                    No account balance was debited.
+                </p>
+
+            </div>
+
+
+            <a href="/transfers" class="transfer-submit success-button">
+                Make Another Transfer
+            </a>
+
+            <a href="/dashboard" class="back-dashboard">
+                Back to Dashboard
+            </a>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            © 2026 Summit Bank. Sample banking application.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

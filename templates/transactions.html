@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Summit Bank | Transactions</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/transactions.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="side-brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <strong>SUMMIT</strong>
+                <small>BANK</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <a href="/dashboard" class="menu-item">▦ &nbsp; Dashboard</a>
+
+        <a href="/accounts" class="menu-item">▤ &nbsp; My Accounts</a>
+
+        <a href="/transfers" class="menu-item">⇄ &nbsp; Transfers</a>
+
+        <a href="/transactions" class="menu-item active">◷ &nbsp; Transactions</a>
+
+        <a href="/cards" class="menu-item">▣ &nbsp; Cards</a>
+
+        <a href="/loans" class="menu-item">⌂ &nbsp; Loans</a>
+
+        <p class="menu-label">PREFERENCES</p>
+
+        <a href="#" class="menu-item">⚙ &nbsp; Settings</a>
+
+        <a href="#" class="menu-item">? &nbsp; Help & Support</a>
+
+        <div class="sidebar-bottom">
+
+            <div class="premium-box">
+                <strong>Summit Premium</strong>
+                <p>Bank smarter. Live better.</p>
+            </div>
+
+            <a href="/logout" class="menu-item logout">
+                ↪ &nbsp; Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main">
+
+        <header class="dash-header">
+
+            <div>
+                <h2>Transaction History</h2>
+                <p>Monitor and manage your banking transactions.</p>
+            </div>
+
+            <div class="header-right">
+
+                <div class="profile-avatar">A</div>
+
+                <div>
+                    <strong>{{ username }}</strong>
+                    <small>Premium Customer</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- BANNER -->
+
+        <section class="transaction-banner">
+
+            <div>
+                <span>YOUR MONEY MOVEMENT</span>
+
+                <h1>Every transaction. One place.</h1>
+
+                <p>Track your income, expenses and payments.</p>
+            </div>
+
+            <div class="transaction-banner-icon">↗</div>
+
+        </section>
+
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="transaction-summary">
+
+            <div class="summary-card">
+
+                <span>Total Transactions</span>
+
+                <h2>{{ transactions|length }}</h2>
+
+                <small>Based on current filters</small>
+
+            </div>
+
+            <div class="summary-card credit-summary">
+
+                <span>Total Credit</span>
+
+                <h2>₹ {{ "{:,.2f}".format(total_credit) }}</h2>
+
+                <small>Money received</small>
+
+            </div>
+
+            <div class="summary-card debit-summary">
+
+                <span>Total Debit</span>
+
+                <h2>₹ {{ "{:,.2f}".format(total_debit) }}</h2>
+
+                <small>Money spent</small>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRANSACTION TABLE -->
+
+        <section class="content-card transaction-history-card">
+
+            <div class="section-heading">
+
+                <div>
+                    <h3>All Transactions</h3>
+                    <p>Search and filter your transactions.</p>
+                </div>
+
+                <a href="{{ url_for('download_transactions') }}"
+                   class="download-button">
+                    ↓ Download Statement
+                </a>
+
+            </div>
+
+
+            <!-- FILTERS -->
+
+            <form method="GET" action="/transactions"
+                  class="filter-form">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search description or reference..."
+                    value="{{ search }}"
+                >
+
+                <select name="type">
+
+                    <option value="All"
+                        {% if selected_type == 'All' %}selected{% endif %}>
+                        All Types
+                    </option>
+
+                    <option value="Credit"
+                        {% if selected_type == 'Credit' %}selected{% endif %}>
+                        Credit
+                    </option>
+
+                    <option value="Debit"
+                        {% if selected_type == 'Debit' %}selected{% endif %}>
+                        Debit
+                    </option>
+
+                </select>
+
+                <select name="status">
+
+                    <option value="All"
+                        {% if selected_status == 'All' %}selected{% endif %}>
+                        All Status
+                    </option>
+
+                    <option value="Completed"
+                        {% if selected_status == 'Completed' %}selected{% endif %}>
+                        Completed
+                    </option>
+
+                    <option value="Pending"
+                        {% if selected_status == 'Pending' %}selected{% endif %}>
+                        Pending
+                    </option>
+
+                    <option value="Failed"
+                        {% if selected_status == 'Failed' %}selected{% endif %}>
+                        Failed
+                    </option>
+
+                </select>
+
+                <button type="submit">Apply Filters</button>
+
+                <a href="/transactions" class="reset-filter">Reset</a>
+
+            </form>
+
+
+            <!-- TABLE -->
+
+            <div class="transaction-table-wrapper">
+
+                <table class="transaction-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>DESCRIPTION</th>
+                            <th>REFERENCE ID</th>
+                            <th>DATE</th>
+                            <th>CATEGORY</th>
+                            <th>TYPE</th>
+                            <th>AMOUNT</th>
+                            <th>STATUS</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for transaction in transactions %}
+
+                        <tr>
+
+                            <td class="transaction-description">
+                                {{ transaction.description }}
+                            </td>
+
+                            <td>
+                                {{ transaction.reference }}
+                            </td>
+
+                            <td>
+                                {{ transaction.date }}
+                            </td>
+
+                            <td>
+                                {{ transaction.category }}
+                            </td>
+
+                            <td>
+
+                                {% if transaction.type == "Credit" %}
+
+                                    <span class="type-credit">↑ Credit</span>
+
+                                {% else %}
+
+                                    <span class="type-debit">↓ Debit</span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if transaction.type == "Credit" %}
+
+                                    <strong class="amount-credit">
+                                        + ₹ {{ "{:,.2f}".format(transaction.amount) }}
+                                    </strong>
+
+                                {% else %}
+
+                                    <strong class="amount-debit">
+                                        - ₹ {{ "{:,.2f}".format(transaction.amount) }}
+                                    </strong>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if transaction.status == "Completed" %}
+
+                                    <span class="status-badge completed">
+                                        Completed
+                                    </span>
+
+                                {% elif transaction.status == "Pending" %}
+
+                                    <span class="status-badge pending">
+                                        Pending
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-badge failed">
+                                        Failed
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                No transactions found. Try changing your filters.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            © 2026 Summit Bank. Sample banking application.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

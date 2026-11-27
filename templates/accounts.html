@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Summit Bank | My Accounts</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/accounts.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="side-brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <strong>SUMMIT</strong>
+                <small>BANK</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <a href="/dashboard" class="menu-item">▦ &nbsp; Dashboard</a>
+        <a href="/accounts" class="menu-item active">▤ &nbsp; My Accounts</a>
+        <a href="/transfers" class="menu-item">⇄ &nbsp; Transfers</a>
+        <a href="/transactions" class="menu-item">◷ &nbsp; Transactions</a>
+        <a href="/cards" class="menu-item">▣ &nbsp; Cards</a>
+        <a href="/loans" class="menu-item">⌂ &nbsp; Loans</a>
+
+        <p class="menu-label">PREFERENCES</p>
+
+        <a href="#" class="menu-item">⚙ &nbsp; Settings</a>
+        <a href="#" class="menu-item">? &nbsp; Help & Support</a>
+
+        <div class="sidebar-bottom">
+            <div class="premium-box">
+                <strong>Summit Premium</strong>
+                <p>Bank smarter. Live better.</p>
+            </div>
+
+            <a href="/logout" class="menu-item logout">
+                ↪ &nbsp; Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <header class="dash-header">
+
+            <div>
+                <h2>My Accounts</h2>
+                <p>View and manage your Summit Bank accounts.</p>
+            </div>
+
+            <div class="header-right">
+                <button class="notification">♧</button>
+
+                <div class="profile-avatar">A</div>
+
+                <div>
+                    <strong>{{ username }}</strong>
+                    <small>Premium Customer</small>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Total Balance -->
+        <section class="account-total">
+
+            <div>
+                <span>TOTAL ACCOUNT BALANCE</span>
+
+                <h1>
+                    ₹ {{ "{:,.2f}".format(total_balance) }}
+                </h1>
+
+                <p>Across all your Summit Bank accounts</p>
+            </div>
+
+            <div class="total-icon">▤</div>
+
+        </section>
+
+        <!-- Account Cards -->
+        <section class="account-grid">
+
+            {% for account in accounts %}
+
+            <div class="bank-account-card {{ account.color }}">
+
+                <div class="account-card-top">
+                    <span>SUMMIT BANK</span>
+                    <span class="account-chip">▦</span>
+                </div>
+
+                <div class="account-card-type">
+                    {{ account.type }} ACCOUNT
+                </div>
+
+                <div class="account-card-balance">
+                    ₹ {{ "{:,.2f}".format(account.balance) }}
+                </div>
+
+                <div class="account-card-number">
+                    {{ account.number }}
+                </div>
+
+                <div class="account-card-bottom">
+                    <span>{{ account.name }}</span>
+                    <span>● {{ account.status }}</span>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- Account Details -->
+        <section class="content-card account-details-section">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Account Information</h3>
+                    <p>Your registered account details</p>
+                </div>
+            </div>
+
+            {% for account in accounts %}
+
+            <div class="account-information">
+
+                <div class="account-info-heading">
+                    <div class="info-icon {{ account.color }}">▤</div>
+
+                    <div>
+                        <strong>{{ account.name }}</strong>
+                        <p>{{ account.number }}</p>
+                    </div>
+
+                    <span class="status success">
+                        {{ account.status }}
+                    </span>
+                </div>
+
+                <div class="details-grid">
+
+                    <div>
+                        <small>ACCOUNT TYPE</small>
+                        <strong>{{ account.type }}</strong>
+                    </div>
+
+                    <div>
+                        <small>IFSC CODE</small>
+                        <strong>{{ account.ifsc }}</strong>
+                    </div>
+
+                    <div>
+                        <small>BRANCH</small>
+                        <strong>{{ account.branch }}</strong>
+                    </div>
+
+                    <div>
+                        <small>ACCOUNT OPENED</small>
+                        <strong>{{ account.opened }}</strong>
+                    </div>
+
+                    <div>
+                        <small>AVAILABLE BALANCE</small>
+                        <strong>
+                            ₹ {{ "{:,.2f}".format(account.balance) }}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- Account Services -->
+        <section class="content-card account-services">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Account Services</h3>
+                    <p>Useful banking services</p>
+                </div>
+            </div>
+
+            <div class="service-grid">
+
+                <button onclick="window.print()">
+                    <span>▤</span>
+                    Print Account Details
+                </button>
+
+                <button onclick="alert('Statement download will be enabled in the next step.')">
+                    <span>↓</span>
+                    Download Statement
+                </button>
+
+                <button onclick="alert('Account management will be enabled in a future update.')">
+                    <span>⚙</span>
+                    Manage Account
+                </button>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            © 2026 Summit Bank. Sample banking application.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

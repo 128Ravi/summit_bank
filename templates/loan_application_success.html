@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Application Submitted | Summit Bank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/loans.css') }}">
+</head>
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="side-brand">
+            <div class="brand-icon">S</div>
+            <div><strong>SUMMIT</strong><small>BANK</small></div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+        <a href="/dashboard" class="menu-item">▦ &nbsp; Dashboard</a>
+        <a href="/accounts" class="menu-item">▤ &nbsp; My Accounts</a>
+        <a href="/transfers" class="menu-item">⇄ &nbsp; Transfers</a>
+        <a href="/transactions" class="menu-item">◷ &nbsp; Transactions</a>
+        <a href="/cards" class="menu-item">▣ &nbsp; Cards</a>
+        <a href="/loans" class="menu-item active">⌂ &nbsp; Loans</a>
+
+        <div class="sidebar-bottom">
+            <a href="/logout" class="menu-item logout">↪ &nbsp; Logout</a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dash-header">
+            <div>
+                <h2>Application Confirmation</h2>
+                <p>Your demo loan application has been submitted.</p>
+            </div>
+            <div class="header-right">
+                <div class="profile-avatar">A</div>
+                <strong>{{ username }}</strong>
+            </div>
+        </header>
+
+        <section class="application-success">
+            <div class="success-icon">✓</div>
+            <h1>Application Submitted!</h1>
+            <p>Your sample loan application has been received successfully.</p>
+
+            <div class="success-details">
+                <div>
+                    <span>APPLICATION REFERENCE</span>
+                    <strong>{{ application.reference }}</strong>
+                </div>
+                <div>
+                    <span>LOAN TYPE</span>
+                    <strong>{{ application.loan_type }}</strong>
+                </div>
+                <div>
+                    <span>REQUESTED AMOUNT</span>
+                    <strong>₹ {{ "{:,.0f}".format(application.amount) }}</strong>
+                </div>
+                <div>
+                    <span>TENURE</span>
+                    <strong>{{ application.tenure }} Years</strong>
+                </div>
+                <div>
+                    <span>EMPLOYMENT TYPE</span>
+                    <strong>{{ application.employment }}</strong>
+                </div>
+                <div>
+                    <span>APPLICATION STATUS</span>
+                    <strong class="submitted-status">{{ application.status }}</strong>
+                </div>
+            </div>
+
+            <p class="demo-note">
+                This is a simulated application. No real loan or credit enquiry has been created.
+            </p>
+
+            <a href="/loans" class="success-back-btn">Back to Loans</a>
+        </section>
+
+        <footer class="dashboard-footer">
+            © 2026 Summit Bank. Sample banking application.
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

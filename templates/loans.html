@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summit Bank | Loans Management</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/loans.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="side-brand">
+            <div class="brand-icon">S</div>
+            <div><strong>SUMMIT</strong><small>BANK</small></div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <a href="/dashboard" class="menu-item">▦ &nbsp; Dashboard</a>
+        <a href="/accounts" class="menu-item">▤ &nbsp; My Accounts</a>
+        <a href="/transfers" class="menu-item">⇄ &nbsp; Transfers</a>
+        <a href="/transactions" class="menu-item">◷ &nbsp; Transactions</a>
+        <a href="/cards" class="menu-item">▣ &nbsp; Cards</a>
+        <a href="/loans" class="menu-item active">⌂ &nbsp; Loans</a>
+
+        <p class="menu-label">PREFERENCES</p>
+        <a href="#" class="menu-item">⚙ &nbsp; Settings</a>
+        <a href="#" class="menu-item">? &nbsp; Help & Support</a>
+
+        <div class="sidebar-bottom">
+            <div class="premium-box">
+                <strong>Summit Premium</strong>
+                <p>Bank smarter. Live better.</p>
+            </div>
+            <a href="/logout" class="menu-item logout">↪ &nbsp; Logout</a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dash-header">
+            <div>
+                <h2>Loans Management</h2>
+                <p>Manage your loans and track your repayments.</p>
+            </div>
+
+            <div class="header-right">
+                <button class="notification">♧</button>
+                <div class="profile-avatar">A</div>
+                <div>
+                    <strong>{{ username }}</strong>
+                    <small>Premium Customer</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="loan-banner">
+            <div>
+                <span>SUMMIT BANK FINANCING</span>
+                <h1>Make Your Dreams Possible</h1>
+                <p>Explore loan options and manage your financial commitments.</p>
+                <a href="#loan-types" class="apply-banner-btn">Explore Loan Options →</a>
+            </div>
+            <div class="loan-banner-icon">🏦</div>
+        </section>
+
+        <!-- Loan Summary -->
+        <section class="loan-summary-grid">
+
+            <div class="loan-summary-card">
+                <div class="loan-summary-icon blue-icon">₹</div>
+                <p>Total Loan Amount</p>
+                <h2>₹ {{ "{:,.0f}".format(loan_summary.total_amount) }}</h2>
+            </div>
+
+            <div class="loan-summary-card">
+                <div class="loan-summary-icon purple-icon">↘</div>
+                <p>Outstanding Amount</p>
+                <h2>₹ {{ "{:,.0f}".format(loan_summary.outstanding) }}</h2>
+            </div>
+
+            <div class="loan-summary-card">
+                <div class="loan-summary-icon green-icon">✓</div>
+                <p>Monthly EMI</p>
+                <h2>₹ {{ "{:,.0f}".format(loan_summary.monthly_emi) }}</h2>
+            </div>
+
+            <div class="loan-summary-card">
+                <div class="loan-summary-icon orange-icon">▤</div>
+                <p>Active Loans</p>
+                <h2>{{ loan_summary.active_count }}</h2>
+            </div>
+
+        </section>
+
+        <!-- Existing Loans -->
+        <section class="loan-section">
+
+            <div class="loan-section-heading">
+                <div>
+                    <h2>My Active Loans</h2>
+                    <p>Your current loan portfolio</p>
+                </div>
+            </div>
+
+            {% for loan in loans %}
+
+            <div class="loan-card">
+
+                <div class="loan-card-header">
+                    <div class="loan-type-icon">{{ loan.icon }}</div>
+
+                    <div class="loan-title">
+                        <h3>{{ loan.name }}</h3>
+                        <p>{{ loan.loan_id }}</p>
+                    </div>
+
+                    <span class="loan-status">{{ loan.status }}</span>
+                </div>
+
+                <div class="loan-amount-grid">
+                    <div>
+                        <small>LOAN AMOUNT</small>
+                        <strong>₹ {{ "{:,.0f}".format(loan.amount) }}</strong>
+                    </div>
+
+                    <div>
+                        <small>OUTSTANDING</small>
+                        <strong>₹ {{ "{:,.0f}".format(loan.outstanding) }}</strong>
+                    </div>
+
+                    <div>
+                        <small>MONTHLY EMI</small>
+                        <strong>₹ {{ "{:,.0f}".format(loan.emi) }}</strong>
+                    </div>
+
+                    <div>
+                        <small>INTEREST RATE</small>
+                        <strong>{{ loan.interest }}% p.a.</strong>
+                    </div>
+                </div>
+
+                <div class="repayment-heading">
+                    <span>Repayment Progress</span>
+                    <strong>{{ loan.progress }}%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" data-progress="{{ loan.progress }}"></div>
+                </div>
+
+                <div class="loan-footer">
+                    <span>Next EMI: {{ loan.next_emi }}</span>
+                    <span>Tenure: {{ loan.tenure }}</span>
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-loans">
+                <span>🏦</span>
+                <h3>No active loans</h3>
+                <p>Your loan details will appear here.</p>
+            </div>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- Loan Types -->
+        <section class="loan-section" id="loan-types">
+
+            <div class="loan-section-heading">
+                <div>
+                    <h2>Explore Loan Options</h2>
+                    <p>Choose a financing option for your needs</p>
+                </div>
+            </div>
+
+            <div class="loan-types-grid">
+
+                <div class="loan-type-card">
+                    <div class="type-icon personal-icon">👤</div>
+                    <h3>Personal Loan</h3>
+                    <p>Flexible financing for your personal needs.</p>
+                    <span>Flexible repayment options</span>
+                    <a href="#loan-application">Apply Now →</a>
+                </div>
+
+                <div class="loan-type-card">
+                    <div class="type-icon home-icon">🏠</div>
+                    <h3>Home Loan</h3>
+                    <p>Finance your dream home with a repayment plan.</p>
+                    <span>Long-term financing</span>
+                    <a href="#loan-application">Apply Now →</a>
+                </div>
+
+                <div class="loan-type-card">
+                    <div class="type-icon vehicle-icon">🚗</div>
+                    <h3>Vehicle Loan</h3>
+                    <p>Finance your next car or two-wheeler.</p>
+                    <span>Vehicle financing</span>
+                    <a href="#loan-application">Apply Now →</a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Loan Application -->
+        <section class="loan-section application-section" id="loan-application">
+
+            <div class="loan-section-heading">
+                <div>
+                    <h2>Apply for a Loan</h2>
+                    <p>Submit a sample loan application.</p>
+                </div>
+            </div>
+
+            <form method="POST" action="/loans/apply" class="loan-form">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Loan Type</label>
+                        <select name="loan_type" required>
+                            <option value="">Select Loan Type</option>
+                            <option value="Personal Loan">Personal Loan</option>
+                            <option value="Home Loan">Home Loan</option>
+                            <option value="Vehicle Loan">Vehicle Loan</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Requested Loan Amount (₹)</label>
+                        <input type="number" name="amount" min="10000" max="10000000" step="1000" placeholder="Enter amount" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preferred Tenure (Years)</label>
+                        <select name="tenure" required>
+                            <option value="">Select Tenure</option>
+                            <option value="1">1 Year</option>
+                            <option value="3">3 Years</option>
+                            <option value="5">5 Years</option>
+                            <option value="10">10 Years</option>
+                            <option value="15">15 Years</option>
+                            <option value="20">20 Years</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Employment Type</label>
+                        <select name="employment" required>
+                            <option value="">Select Employment</option>
+                            <option value="Salaried">Salaried</option>
+                            <option value="Self Employed">Self Employed</option>
+                            <option value="Business Owner">Business Owner</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="loan-submit-btn">
+                    Submit Loan Application →
+                </button>
+
+                <p class="demo-note">
+                    Demo only: submitting this form does not create a real loan or credit enquiry.
+                </p>
+
+            </form>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            © 2026 Summit Bank. Sample banking application.
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
